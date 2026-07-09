@@ -17,7 +17,6 @@ A modern, full-stack web application designed to track, analyze, and visualize c
 - **Combined Daily Activity Heatmap**: A unified 180-day activity map aggregating daily problem-solving counts across all linked profiles.
 - **Interactive Rating Graphs**: Clean line charts visualizing contest rating progress over time.
 - **Secure Authentication**: Secure register and login system using JSON Web Tokens (JWT) and encrypted passwords.
-- **Responsive Premium Theme**: Royal Daylight and Nightlight themes utilizing glassmorphism, golden accents, and micro-interactions.
 
 ## Tech Stack
 
