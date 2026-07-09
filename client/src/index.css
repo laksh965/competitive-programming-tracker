@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #fbf9f6;
+    --bg-card: #ffffff;
+    --border-color: #e6dfd4;
+    --text-primary: #1c1917;
+    --text-secondary: #57534e;
+    --accent-gold: #b8860b;
+    --accent-gold-hover: #996515;
+    --accent-bg: #f8f3e8;
+    --chart-grid: rgba(28, 25, 23, 0.07);
+    --shadow-royal: 0 10px 30px -10px rgba(184, 134, 11, 0.08), 0 1px 3px rgba(28, 25, 23, 0.03);
+  }
+
+  .dark {
+    --bg-primary: #0a0908;
+    --bg-card: #13110f;
+    --border-color: #26211c;
+    --text-primary: #f5f5f4;
+    --text-secondary: #a8a29e;
+    --accent-gold: #d4af37;
+    --accent-gold-hover: #f3e5ab;
+    --accent-bg: #1e1913;
+    --chart-grid: rgba(245, 245, 244, 0.06);
+    --shadow-royal: 0 15px 40px -15px rgba(0, 0, 0, 0.6), 0 1px 3px rgba(212, 175, 55, 0.04);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom Playfair Display / Georgia font mapping for headings to look royal & authentic */
+  h1, h2, h3, .font-serif-royal {
+    font-family: "Georgia", "Playfair Display", "Times New Roman", serif;
+  }
+
+  /* Subtle transitions for borders and background colors */
+  .royal-transition {
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Premium scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-gold);
+  }
+
+  @keyframes highlightPulse {
+    0% {
+      outline: 2px solid transparent;
+      box-shadow: var(--shadow-royal);
+    }
+    50% {
+      outline: 2px solid var(--accent-gold);
+      box-shadow: 0 0 20px rgba(184, 134, 11, 0.4);
+    }
+    100% {
+      outline: 2px solid transparent;
+      box-shadow: var(--shadow-royal);
+    }
+  }
+
+  .highlight-pulse {
+    animation: highlightPulse 2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
