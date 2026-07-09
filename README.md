@@ -18,6 +18,69 @@ A modern, full-stack web application designed to track, analyze, and visualize c
 - **Interactive Rating Graphs**: Clean line charts visualizing contest rating progress over time.
 - **Secure Authentication**: Secure register and login system using JSON Web Tokens (JWT) and encrypted passwords.
 
+## Project Structure
+
+```text
+competitive-programming-tracker/
+├── client/                      # Frontend React Application (Vite SPA)
+│   ├── public/                  # Static assets and platform logo images
+│   │   ├── codechef.png
+│   │   ├── codeforces.png
+│   │   ├── gfg.png
+│   │   └── leetcode.png
+│   ├── src/
+│   │   ├── assets/              # Design graphics and hero images
+│   │   ├── components/          # Reusable React components
+│   │   │   └── PlatformCard.jsx # Wrapper card for profile links & retry states
+│   │   ├── context/             # Global states (Authentication & Theme)
+│   │   │   ├── AuthContext.jsx
+│   │   │   └── ThemeContext.jsx
+│   │   ├── layouts/             # Common layouts (Sticky Navigation Bar)
+│   │   │   └── Navbar.jsx
+│   │   ├── pages/               # Page routing nodes
+│   │   │   ├── Dashboard.jsx    # Analytics dashboard console
+│   │   │   ├── Login.jsx        # Login entry screen
+│   │   │   └── Register.jsx     # Registration user credentials setup
+│   │   ├── services/            # Axios API instances
+│   │   │   └── api.js           # API request base url setup
+│   │   ├── App.jsx              # Main App entry with routing configuration
+│   │   ├── index.css            # Stylesheets with daylight/nightlight themes
+│   │   └── main.jsx             # DOM mounting configuration
+│   ├── package.json             # Frontend package configuration
+│   └── vercel.json              # SPA rewrite controls for Vercel
+│
+├── server/                      # Backend Node.js / Express Server
+│   ├── config/                  # Database connections setup
+│   │   └── db.js                # MongoDB connection handler
+│   ├── controllers/             # Express route controller actions
+│   │   ├── authController.js    # JWT Authentication & email configurations
+│   │   └── dashboardController.js # Parallel statistics aggregator
+│   ├── middleware/              # Router validation actions
+│   │   └── authMiddleware.js    # JWT authorization validator
+│   ├── models/                  # Mongoose DB schema definitions
+│   │   ├── Notification.js      # SMTP parameters & schedule schema
+│   │   └── User.js              # Credentials, preference values & handles
+│   ├── routes/                  # Express route path mapping
+│   │   ├── authRoutes.js        # Authentication endpoints
+│   │   ├── dashboardRoutes.js   # Platform details loading endpoints
+│   │   └── index.js             # Route endpoints aggregator
+│   ├── services/                # Platform APIs & custom scraping services
+│   │   ├── codeforcesService.js # Codeforces parser API
+│   │   ├── leetcodeService.js   # LeetCode GraphQL parser API
+│   │   ├── codechefService.js   # CodeChef rating page scraper
+│   │   ├── gfgService.js        # GeeksforGeeks rating scraper
+│   │   ├── contestService.js    # Global upcoming contests fetch service
+│   │   └── emailService.js      # NodeMailer SMTP reminder sender
+│   ├── utils/                   # Helper functions & processes
+│   │   ├── generateToken.js     # JWT encryption helper
+│   │   └── scheduler.js         # Hourly contest cron reminder jobs
+│   ├── app.js                   # Express Server setup and middleware
+│   ├── server.js                # Server entry starting DB and crons
+│   └── package.json             # Server package configuration
+│
+└── README.md                    # Project documentation
+```
+
 ## Tech Stack
 
 - **Frontend**: React.js (v19), React Router (v7), Chart.js / React-Chartjs-2, Axios, Tailwind CSS (v4)
